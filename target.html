@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 3 Drop Target</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .droptarget {
+      width: 220px;
+      height: 180px;
+      padding: 10px;
+      border: 3px solid black;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden; 
+    }
+    #dragtarget {
+      cursor: grab;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      object-fit: contain; 
+    }
+    #resetBtn {
+      padding: 8px 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #resetBtn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="droptarget" id="startZone" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <img src="Julie.jpg" alt="Sample picture"
+         id="dragtarget" draggable="true"
+         ondragstart="dragStart(event)" ondrag="dragging(event)">
+  </div>
+  
+  <p id="demo"></p>
+  
+  <div class="droptarget" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+
+  <button id="resetBtn" onclick="resetItem()">Reset</button>
+
+  <script>
+    function dragStart(event) {
+      event.dataTransfer.setData("text/plain", event.target.id);
+    }
+
+    function allowDrop(event) {
+      event.preventDefault();
+    }
+
+    function dragging(event) {
+      document.getElementById("demo").innerHTML = "Get off!";
+    }
+
+    function drop(event) {
+      event.preventDefault();
+      const data = event.dataTransfer.getData("text/plain");
+      const draggedElement = document.getElementById(data);
+      if (draggedElement) {
+        event.target.appendChild(draggedElement);
+      }
+    }
+
+    function resetItem() {
+      const dragItem = document.getElementById("dragtarget");
+      const startZone = document.getElementById("startZone");
+      startZone.appendChild(dragItem);
+      document.getElementById("demo").innerHTML = "Love the picture!";
+    }
+  </script>
+</body>
+</html>
